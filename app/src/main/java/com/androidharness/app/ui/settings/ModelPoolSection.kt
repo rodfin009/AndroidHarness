@@ -3,6 +3,7 @@ package com.androidharness.app.ui.settings
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,9 +26,9 @@ internal fun ModelPoolSection(
     onRemove: (String) -> Unit,
     onUpdateLabel: (String, String) -> Unit,
 ) {
-    val entries: List<PoolEntry> by pool.entries.collectAsStateWithLifecycle(initialValue = emptyList())
+    val entries by pool.entries.collectAsStateWithLifecycle(initialValue = emptyList())
     val sortedEntries = remember(entries) {
-        entries.sortedBy { entry: PoolEntry ->
+        entries.sortedBy { entry ->
             entry.label.ifBlank { "${entry.providerId}/${entry.modelId}" }
         }
     }
