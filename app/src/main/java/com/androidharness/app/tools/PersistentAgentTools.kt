@@ -49,8 +49,8 @@ class PersistentAgentTools(
         val role = args["role"]?.let { it as JsonPrimitive }?.content
         val providerId = args["providerId"]?.let { it as JsonPrimitive }?.content?.takeIf { it.isNotBlank() }
         val model = args["model"]?.let { it as JsonPrimitive }?.content?.takeIf { it.isNotBlank() }
-        val enabled = args["enabled"]?.let { it as JsonPrimitive }?.content?.let { it.toBool() }
-        val allowSubagents = args["allowSubagents"]?.let { it as JsonPrimitive }?.content?.let { it.toBool() }
+        val enabled = args["enabled"]?.let { it as JsonPrimitive }?.content?.let { it.lowercase() == "true" }
+        val allowSubagents = args["allowSubagents"]?.let { it as JsonPrimitive }?.content?.let { it.lowercase() == "true" }
         val maxChildren = args["maxChildren"]?.let { it as JsonPrimitive }?.content?.toIntOrNull()
         val memoryTopic = args["memoryTopic"]?.let { it as JsonPrimitive }?.content?.takeIf { it.isNotBlank() }
         val prompt = args["prompt"]?.let { it as JsonPrimitive }?.content
