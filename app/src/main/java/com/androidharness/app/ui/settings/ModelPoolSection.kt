@@ -47,7 +47,7 @@ internal fun ModelPoolSection(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (sortedEntries.isEmpty()) {
+        if (entries.isEmpty()) {
             Text(
                 stringResource(R.string.settings_model_pool_empty),
                 style = MaterialTheme.typography.bodySmall,
@@ -55,7 +55,7 @@ internal fun ModelPoolSection(
                 modifier = Modifier.padding(16.dp, 8.dp, 16.dp, 16.dp),
             )
         } else {
-            sortedEntries.forEach { entry ->
+            entries.forEach { entry ->
                 Row(
                     Modifier.fillMaxWidth()
                         .padding(vertical = 4.dp),
