@@ -19,9 +19,18 @@ import kotlin.coroutines.EmptyCoroutineContext
 
 @Serializable
 enum class SubagentStatus {
-    QUEUED, RUNNING, COMPLETED, FAILED, STOPPED, INTERRUPTED;
-    val active: Boolean get() = this == QUEUED || this == RUNNING
+    QUEUED, RUNNING, RETRYING, COMPLETED, FAILED, STOPPED, INTERRUPTED;
+    val active: Boolean get() = this == QUEUED || this == RUNNING || this == RETRYING
 }
+
+/** 429/rate-limit style failures retry automatically; daily quota and real errors do not. */
+private fun isRetryableFailure(text: String): Boolean {
+    val t = text.lowercase()
+    if ("daily request budget" in t) return false
+    return "429" in t || "rate limit" in t || "rate_limit" in t || "rate budget" in t || "ratelimit" in t || "too many requests" in t
+}
+private const val MAX_RETRIES = 3
+private const val RETRY_BASE_MS = 2_000L
 
 @Serializable
 data class SubagentRun(
@@ -68,6 +77,8 @@ class SubagentRuns(
     private val slots = Semaphore(parallelism)
     private val jobs = java.util.concurrent.ConcurrentHashMap<String, Job>()
     private val earlyStops = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+    /** Set by RunManager: fires when a run enters RETRYING (so the user sees it retrying, not "stuck"). */
+    var onRetry: (suspend (SubagentRun) -> Unit) = {}
     private val values = MutableStateFlow<List<SubagentRun>>(emptyList())
     val runs: StateFlow<List<SubagentRun>> = values.asStateFlow()
     val activeSessionIds = runs.map { list -> list.filter { it.status.active }.map { it.sessionId }.toSet() }
@@ -183,9 +194,23 @@ class SubagentRuns(
                 start.await()
                 slots.withPermit {
                     change(run.sessionId, run.id) { it.copy(status = SubagentStatus.RUNNING, startedAt = System.currentTimeMillis()) }
-                    val result = execute { event ->
-                        record(run.sessionId, run.id, event)
-                        onEvent(run, event)
+                    suspend fun runOnce(): ToolResult = try {
+                        execute { event -> record(run.sessionId, run.id, event); onEvent(run, event) }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        ToolResult(false, SecretRedactor.redact(e.message ?: "Subagent failed."))
+                    }
+                    var attempt = 0
+                    var result = runOnce()
+                    // Automatic retry on transient (rate-limit style) failures with exponential backoff.
+                    while (!result.ok && attempt < MAX_RETRIES && isRetryableFailure(result.output)) {
+                        attempt += 1
+                        change(run.sessionId, run.id) { it.copy(status = SubagentStatus.RETRYING) }
+                        onRetry(run.copy(status = SubagentStatus.RETRYING))
+                        delay(RETRY_BASE_MS * (1L shl (attempt - 1)))
+                        if (!coroutineContext.isActive) break
+                        result = runOnce()
                     }
                     finish(run, result)
                 }

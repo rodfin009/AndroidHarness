@@ -26,6 +26,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.channelFlow
@@ -1663,6 +1664,9 @@ class AgentEngine(
             }
             val childContext = try { args["agent"]?.jsonPrimitive?.contentOrNull?.takeIf(String::isNotBlank)?.let { runConfig?.child(it) } ?: runConfig }
                 catch (e: IllegalArgumentException) { return ToolResult(false, e.message ?: "Unknown agent.") }
+            val cavemanForDepth = cavemanSettings()
+            val nestingEnabled = cavemanForDepth.subagentNestingEnabled
+            val nestingDepth = (currentCoroutineContext()[SubagentDepthKey]?.value ?: 0) + 1
             val requestedModel = args["model"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() }
             // A plugin agent's own model (sonnet, opus, a model id) is used when it resolves here; otherwise the usual subagent model runs it.
             val agentModel = childContext?.config?.agents?.get(childContext.agent)?.model?.takeIf { it.isNotBlank() && it != "inherit" }
@@ -1678,14 +1682,17 @@ class AgentEngine(
             }
             val agentType = childContext?.agent ?: "default"
             val execute: suspend (suspend (AgentEvent) -> Unit) -> ToolResult = { events ->
-                withContext(childContext ?: kotlin.coroutines.EmptyCoroutineContext) {
+                withContext((childContext ?: kotlin.coroutines.EmptyCoroutineContext) + SubagentDepthKey(nestingDepth)) {
                     val hookEvent = kotlinx.serialization.json.buildJsonObject { put("agent_id", call.id); put("agent_type", agentType); put("prompt", prompt) }
                     val start = if (hooked) childContext!!.fire(com.androidharness.app.config.HookEvents.SUBAGENT_START, hookEvent) else null
                     start?.messages?.forEach { events(AgentEvent.Notice(it)) }
                     val fullPrompt = start?.instructions?.takeIf(String::isNotBlank)?.let { "$prompt\n\n$it" } ?: prompt
                     val outcome = runSubagent(fullPrompt, title, call.id, connection.config, connection.apiKey, workspace, requestOptions, events,
                         registry, mode, sessionAllowedTools, sessionId, turnId,
-                        actionTools = !background && agentMode == AgentMode.ACT && cavemanSettings().subagentFullAccess)
+                        actionTools = !background && agentMode == AgentMode.ACT && cavemanSettings().subagentFullAccess,
+                        nestingDepth = nestingDepth,
+                        nestingEnabled = nestingEnabled,
+                    )
                     if (!hooked) outcome else {
                         val stop = childContext!!.fire(com.androidharness.app.config.HookEvents.SUBAGENT_STOP, hookEvent)
                         stop.messages.forEach { events(AgentEvent.Notice(it)) }
@@ -2200,9 +2207,14 @@ class AgentEngine(
         registry: com.androidharness.app.tools.ToolRegistry,
         ctx: ToolContext,
         actionTools: Boolean,
+        nestingEnabled: Boolean = false,
     ): List<com.androidharness.app.llm.ToolSchema> =
-        registry.schemas(readOnlyOnly = !actionTools, context = ctx).filter {
-            it.name != "ask_user" && it.name != "task" && it.name != "remember" && !it.name.startsWith("subagent_")
+        registry.schemas(readOnlyOnly = !actionTools, context = ctx).filter { tool ->
+            if (nestingEnabled) {
+                tool.name != "ask_user" && tool.name != "remember"
+            } else {
+                tool.name != "ask_user" && tool.name != "task" && tool.name != "remember" && !tool.name.startsWith("subagent_")
+            }
         }
 
     /**
@@ -2229,7 +2241,12 @@ class AgentEngine(
         sessionId: String,
         turnId: String,
         actionTools: Boolean,
+        nestingDepth: Int = 0,
+        nestingEnabled: Boolean = false,
     ): ToolResult {
+        if (nestingDepth >= MAX_CHILD_AGENTS) {
+            return ToolResult(false, "Child agent budget exhausted ($MAX_CHILD_AGENTS levels). Finish current children before spawning more.")
+        }
         var config = config
         suspend fun step(line: String) = emitEvent(AgentEvent.SubagentStep(parentCallId, line))
         emitEvent(AgentEvent.ProviderUsed(config.id))
@@ -2240,6 +2257,7 @@ class AgentEngine(
         // Subagent answers are folded back into the parent's context, so the
         // reply style applies here too. Code, paths and quoted errors stay exact.
         val caveman = cavemanSettings()
+        val nestingRule = if (nestingEnabled) "You may spawn temporary subagents within your child budget; persistent agents are managed only by the leader. " else "You cannot ask questions or spawn subagents; "
         val system = com.androidharness.app.caveman.CavemanPolicy.apply(
             (if (actionTools) {
                 "You are a coding subagent inside a coding harness. You may edit files and run tools " +
@@ -2250,7 +2268,7 @@ class AgentEngine(
                     "search_files, grep, file_info, web_fetch/search, and CodeGraph when available) to answer the task. " +
                     "You must not modify anything. "
             }) +
-                "You cannot ask questions or spawn subagents; if something " +
+                "${nestingRule}if something " +
                 "is ambiguous, state your assumption and continue. " +
                 "When reporting file properties like newlines or byte counts, inspect with file_info rather than inferring from line counts. " +
                 "Finish with a complete, self-contained answer: your final message is the " +
@@ -2294,7 +2312,7 @@ class AgentEngine(
                     emitEvent(AgentEvent.SubagentPreview(parentCallId, text.takeLast(360).toString()))
                 }
             }
-            val subTools = subagentTools(registry.filter { runConfig?.denies(it) != true && (runConfig == null || com.androidharness.app.config.ConfigToolPolicy.permission(runConfig.config, it, permissionMode) != "deny") }, ctx, actionTools)
+            val subTools = subagentTools(registry.filter { runConfig?.denies(it) != true && (runConfig == null || com.androidharness.app.config.ConfigToolPolicy.permission(runConfig.config, it, permissionMode) != "deny") }, ctx, actionTools, nestingEnabled)
             val liveSystem = system + (runConfig?.config?.prompt(runConfig.agent) ?: "") + runtimeEnvironment(workspace, sessionId,
                 if (actionTools) AgentMode.ACT else AgentMode.PLAN, permissionMode, subTools) +
                 modelIdentity(config, requestOptions.modelCatalogs)
@@ -2901,6 +2919,18 @@ ${if (appSettings.subagentsEnabled) "- For broad exploration whose raw output wo
 
         /** Everything that starts or controls a subagent. The Sub-Agent switch removes all of it. */
         val SUBAGENT_TOOLS = setOf("task", "subagent_status", "subagent_wait", "subagent_stop")
+
+        /** Hard cap on nested subagent spawns from one run (each child counts one level). */
+        const val MAX_CHILD_AGENTS = 4
+
+        /** Coroutine-context key marking the current sub-agent depth so children cannot exceed the budget. */
+        private object SubagentDepthKey : kotlin.coroutines.CoroutineContext.Key<SubagentDepthValue> {
+            operator fun invoke(value: Int): SubagentDepthValue = SubagentDepthValue(value)
+        }
+        private class SubagentDepthValue(val value: Int) : kotlin.coroutines.CoroutineContext.Element {
+            override val key: kotlin.coroutines.CoroutineContext.Key<*> = SubagentDepthKey
+        }
+
         const val SUBAGENTS_OFF_MESSAGE =
             "Subagents are turned off in Settings, so task cannot run. Do the work yourself with your own tools. " +
                 "Only the user can turn subagents back on."

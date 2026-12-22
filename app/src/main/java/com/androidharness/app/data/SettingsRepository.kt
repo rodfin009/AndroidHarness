@@ -233,6 +233,10 @@ data class AppSettings(
     val showTodoList: Boolean = true,
     /** Off removes the task tool and every subagent control, so nothing can start a subagent. */
     val subagentsEnabled: Boolean = true,
+    /** Global per-minute budget for temporary subagent requests (main + sub-subagent tiers). 0 = unlimited. */
+    val subagentRequestsPerMinute: Int = 10,
+    /** Lets temporary subagents spawn (enable only with full knowledge of the 429 risk). */
+    val subagentNestingEnabled: Boolean = false,
     /** Lets the agent show a card with buttons to Android's storage access pages. Never grants anything itself. */
     val storageAccessCards: Boolean = true,
     /** Seconds a stream may stay silent before the run pauses with a stall error. */
@@ -487,6 +491,8 @@ class SettingsRepository(private val context: Context) {
         val SUBAGENTS_ENABLED = booleanPreferencesKey("subagents_enabled")
         val STORAGE_ACCESS_CARDS = booleanPreferencesKey("storage_access_cards")
         val STREAM_STALL_TIMEOUT_SECONDS = intPreferencesKey("stream_stall_timeout_seconds")
+        val SUBAGENT_REQUESTS_PER_MINUTE = intPreferencesKey("subagent_requests_per_minute")
+        val SUBAGENT_NESTING_ENABLED = booleanPreferencesKey("subagent_nesting_enabled")
         val STREAM_FILE_WRITES_AS_TEXT = booleanPreferencesKey("stream_file_writes_as_text")
         val DEFER_TOOLS = booleanPreferencesKey("defer_tools")
         val COMPONENTS_ON_DEMAND = booleanPreferencesKey("components_on_demand")
@@ -663,6 +669,8 @@ class SettingsRepository(private val context: Context) {
             storageAccessCards = prefs[Keys.STORAGE_ACCESS_CARDS] ?: true,
             streamStallTimeoutSeconds = prefs[Keys.STREAM_STALL_TIMEOUT_SECONDS]
                 ?: com.androidharness.app.agent.StreamRetrier.DEFAULT_STALL_TIMEOUT_SECONDS,
+            subagentRequestsPerMinute = prefs[Keys.SUBAGENT_REQUESTS_PER_MINUTE] ?: 10,
+            subagentNestingEnabled = prefs[Keys.SUBAGENT_NESTING_ENABLED] ?: false,
             streamFileWritesAsText = prefs[Keys.STREAM_FILE_WRITES_AS_TEXT] ?: true,
             deferTools = prefs[Keys.DEFER_TOOLS] ?: true,
             componentsOnDemand = prefs[Keys.COMPONENTS_ON_DEMAND] ?: true,
@@ -784,6 +792,8 @@ class SettingsRepository(private val context: Context) {
             p[Keys.SUBAGENTS_ENABLED] = s.subagentsEnabled
             p[Keys.STORAGE_ACCESS_CARDS] = s.storageAccessCards
             p[Keys.STREAM_STALL_TIMEOUT_SECONDS] = s.streamStallTimeoutSeconds
+            p[Keys.SUBAGENT_REQUESTS_PER_MINUTE] = s.subagentRequestsPerMinute
+            p[Keys.SUBAGENT_NESTING_ENABLED] = s.subagentNestingEnabled
             p[Keys.STREAM_FILE_WRITES_AS_TEXT] = s.streamFileWritesAsText
             p[Keys.DEFER_TOOLS] = s.deferTools
             p[Keys.COMPONENTS_ON_DEMAND] = s.componentsOnDemand

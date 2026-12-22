@@ -303,6 +303,14 @@ class RunManager(
         acquireKeepalive = ::acquireKeepalive,
         releaseKeepalive = ::releaseKeepalive,
     )
+    // Auto-retry: when the subagent hit a 429/rate-limit it goes to RETRYING and tries again on its own. No need to ping the user for a transient limit.
+    init {
+        subagents.onRetry = { run ->
+            if (settings.settings.first().subagentCompletionNotifications) {
+                runCatching { RuntimeNotifier.update("${run.name}: rate limited — retrying automatically…") }
+            }
+        }
+    }
     private val mainRunningSessionIds = MutableStateFlow<Set<String>>(emptySet())
     val runningSessionIds = MutableStateFlow<Set<String>>(emptySet())
     /** Chats whose goal check is running between two goal turns, so the UI does not call the goal stopped. */

@@ -185,8 +185,25 @@ class AppContainer(val appContext: Context) {
         })
     val providers: ProviderRepository = ProviderRepository(appContext, keys, localModels, chatGpt, settings)
 
+    /** Custom model pool for agents to choose from (docs: agent/PersistentAgents.kt). */
+    val modelPool = com.androidharness.app.llm.PoolStore(java.io.File(appContext.noBackupFilesDir, com.androidharness.app.llm.PoolStore.FILE_NAME))
+
+    /** Persistent agents registry (identity, role, worklog). See agent/PersistentAgents.kt. */
+    val persistentAgents = com.androidharness.app.agent.PersistentAgents(java.io.File(appContext.noBackupFilesDir, "persistent-agents.json"))
+
+    @Volatile private var cachedProviders: List<com.androidharness.app.llm.ProviderConfig> = emptyList()
+
     init {
         com.androidharness.app.llm.RotatingKeyProvider.pools = providers::controls
+        // Client-side rate limiting: every provider connection is wrapped so no agent tier (main, temporary, persistent, sub-subagents) can exceed its budget.
+        com.androidharness.app.llm.RateLimitedProvider.pools = providers::controls
+        com.androidharness.app.llm.RateLimitedProvider.usage = com.androidharness.app.llm.RateUsageStore(java.io.File(appContext.noBackupFilesDir, "rate-usage.json"))
+        // Model pool service (same pattern as RotatingKeyProvider.pools)
+        modelPool.providers = { cachedProviders }
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO).launch {
+            providers.providers.collect { cachedProviders = it }
+        }
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO).launch { modelPool.load() }
         ProviderFactory.chatGptProvider = com.androidharness.app.chatgpt.ChatGptProvider(chatGpt::accessToken,
             modelEntry = { id, model -> chatGpt.state.value.accounts.firstOrNull { it.providerId == id }?.models?.firstOrNull { it.id == model } })
         com.androidharness.app.llm.ModelCatalog.chatGptModels = { chatGpt.refreshModels(it) }

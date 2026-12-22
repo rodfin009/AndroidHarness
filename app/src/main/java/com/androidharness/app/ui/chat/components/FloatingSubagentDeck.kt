@@ -517,4 +517,5 @@ internal fun subagentStatusText(status: SubagentStatus): String = stringResource
     SubagentStatus.FAILED -> R.string.subagents_failed
     SubagentStatus.STOPPED -> R.string.subagents_stopped
     SubagentStatus.INTERRUPTED -> R.string.subagents_interrupted
+    SubagentStatus.RETRYING -> R.string.subagents_working
 })
