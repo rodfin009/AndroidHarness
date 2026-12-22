@@ -76,7 +76,7 @@ internal fun ModelPoolSection(
                         }
                         Text(
                             entry.label.takeIf { it.isNotBlank() } ?: "No label",
-                            style = MaterialTheme.typography.caption,
+                            style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
