@@ -1,0 +1,654 @@
+﻿2026-12-22T19:51:26.6382279Z Current runner version: '2.338.2'
+2026-12-22T19:51:26.6407424Z ##[group]Runner Image Provisioner
+2026-12-22T19:51:26.6408339Z Hosted Compute Agent
+2026-12-22T19:51:26.6408873Z Version: 20261207.648
+2026-12-22T19:51:26.6409440Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T19:51:26.6410176Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T19:51:26.6410798Z Worker ID: {27c2cbfc-17e2-4992-9ed0-1820113914bc}
+2026-12-22T19:51:26.6411462Z Region: westus
+2026-12-22T19:51:26.6412173Z Cloud: Azure
+2026-12-22T19:51:26.6412690Z ##[endgroup]
+2026-12-22T19:51:26.6414180Z ##[group]Operating System
+2026-12-22T19:51:26.6414765Z Ubuntu
+2026-12-22T19:51:26.6415323Z 26.04.1
+2026-12-22T19:51:26.6415865Z LTS
+2026-12-22T19:51:26.6416350Z ##[endgroup]
+2026-12-22T19:51:26.6416913Z ##[group]Runner Image
+2026-12-22T19:51:26.6417486Z Image: ubuntu-26.04
+2026-12-22T19:51:26.6417995Z Version: 20261214.36.1
+2026-12-22T19:51:26.6419190Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-22T19:51:26.6420608Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-22T19:51:26.6421484Z ##[endgroup]
+2026-12-22T19:51:26.6423150Z ##[group]GITHUB_TOKEN Permissions
+2026-12-22T19:51:26.6425335Z Contents: read
+2026-12-22T19:51:26.6425890Z Metadata: read
+2026-12-22T19:51:26.6426469Z Packages: read
+2026-12-22T19:51:26.6426980Z ##[endgroup]
+2026-12-22T19:51:26.6429179Z Secret source: Actions
+2026-12-22T19:51:26.6430044Z Cache mode: write
+2026-12-22T19:51:26.6430763Z Prepare workflow directory
+2026-12-22T19:51:26.6749509Z Prepare all required actions
+2026-12-22T19:51:26.6823480Z Getting action download info
+2026-12-22T19:51:27.1688590Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-22T19:51:27.2721017Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-22T19:51:27.6970457Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-22T19:51:27.8619455Z Complete job name: build
+2026-12-22T19:51:27.9556682Z ##[group]Run actions/checkout@v4
+2026-12-22T19:51:27.9557482Z with:
+2026-12-22T19:51:27.9557899Z   repository: rodfin009/AndroidHarness
+2026-12-22T19:51:27.9561214Z   token: ***
+2026-12-22T19:51:27.9561599Z   ssh-strict: true
+2026-12-22T19:51:27.9562151Z   ssh-user: git
+2026-12-22T19:51:27.9562550Z   persist-credentials: true
+2026-12-22T19:51:27.9562981Z   clean: true
+2026-12-22T19:51:27.9563388Z   sparse-checkout-cone-mode: true
+2026-12-22T19:51:27.9563858Z   fetch-depth: 1
+2026-12-22T19:51:27.9564264Z   fetch-tags: false
+2026-12-22T19:51:27.9564663Z   show-progress: true
+2026-12-22T19:51:27.9565060Z   lfs: false
+2026-12-22T19:51:27.9565417Z   submodules: false
+2026-12-22T19:51:27.9565813Z   set-safe-directory: true
+2026-12-22T19:51:27.9566254Z   allow-unsafe-pr-checkout: false
+2026-12-22T19:51:27.9566927Z ##[endgroup]
+2026-12-22T19:51:28.0592700Z Syncing repository: rodfin009/AndroidHarness
+2026-12-22T19:51:28.0595631Z ##[group]Getting Git version info
+2026-12-22T19:51:28.0596972Z Working directory is '/home/runner/work/AndroidHarness/AndroidHarness'
+2026-12-22T19:51:28.0599066Z [command]/usr/bin/git version
+2026-12-22T19:51:28.0599998Z git version 2.56.1
+2026-12-22T19:51:28.0603231Z ##[endgroup]
+2026-12-22T19:51:28.0609864Z Temporarily overriding HOME='/home/runner/work/_temp/f02a4ea2-9137-4a3f-aedb-a787a772e034' before making global git config changes
+2026-12-22T19:51:28.0612363Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T19:51:28.0614405Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AndroidHarness/AndroidHarness
+2026-12-22T19:51:28.0676494Z Deleting the contents of '/home/runner/work/AndroidHarness/AndroidHarness'
+2026-12-22T19:51:28.0680416Z ##[group]Initializing the repository
+2026-12-22T19:51:28.0687718Z [command]/usr/bin/git init /home/runner/work/AndroidHarness/AndroidHarness
+2026-12-22T19:51:28.0822978Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-22T19:51:28.0825221Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-22T19:51:28.0827075Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-22T19:51:28.0828568Z hint: call:
+2026-12-22T19:51:28.0829882Z hint:
+2026-12-22T19:51:28.0830946Z hint: 	git config --global init.defaultBranch <name>
+2026-12-22T19:51:28.0832394Z hint:
+2026-12-22T19:51:28.0833678Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-22T19:51:28.0835579Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-22T19:51:28.0837058Z hint:
+2026-12-22T19:51:28.0837976Z hint: 	git branch -m <name>
+2026-12-22T19:51:28.0839006Z hint:
+2026-12-22T19:51:28.0840286Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-22T19:51:28.0842671Z Initialized empty Git repository in /home/runner/work/AndroidHarness/AndroidHarness/.git/
+2026-12-22T19:51:28.0847849Z [command]/usr/bin/git remote add origin https://github.com/rodfin009/AndroidHarness
+2026-12-22T19:51:28.0911018Z ##[endgroup]
+2026-12-22T19:51:28.0911780Z ##[group]Disabling automatic garbage collection
+2026-12-22T19:51:28.0917781Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-22T19:51:28.0964046Z ##[endgroup]
+2026-12-22T19:51:28.0964762Z ##[group]Setting up auth
+2026-12-22T19:51:28.0975315Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T19:51:28.1028693Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T19:51:28.1514779Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T19:51:28.1551606Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T19:51:28.1786037Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T19:51:28.1817642Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T19:51:28.2057982Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-22T19:51:28.2095529Z ##[endgroup]
+2026-12-22T19:51:28.2096357Z ##[group]Fetching the repository
+2026-12-22T19:51:28.2104901Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +13031c5524612f45ca919d479cf2f0caa82e4909:refs/remotes/origin/persistent-agents
+2026-12-22T19:51:32.4233497Z From https://github.com/rodfin009/AndroidHarness
+2026-12-22T19:51:32.4234684Z  * [new ref]         13031c5524612f45ca919d479cf2f0caa82e4909 -> origin/persistent-agents
+2026-12-22T19:51:32.4238045Z ##[endgroup]
+2026-12-22T19:51:32.4239258Z ##[group]Determining the checkout info
+2026-12-22T19:51:32.4242453Z ##[endgroup]
+2026-12-22T19:51:32.4249194Z [command]/usr/bin/git sparse-checkout disable
+2026-12-22T19:51:32.4303041Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-22T19:51:32.4333821Z ##[group]Checking out the ref
+2026-12-22T19:51:32.4338508Z [command]/usr/bin/git checkout --progress --force -B persistent-agents refs/remotes/origin/persistent-agents
+2026-12-22T19:51:32.8229918Z Switched to a new branch 'persistent-agents'
+2026-12-22T19:51:32.8235200Z branch 'persistent-agents' set up to track 'origin/persistent-agents'.
+2026-12-22T19:51:32.8264994Z ##[endgroup]
+2026-12-22T19:51:32.8314617Z [command]/usr/bin/git log -1 --format=%H
+2026-12-22T19:51:32.8336641Z 13031c5524612f45ca919d479cf2f0caa82e4909
+2026-12-22T19:51:32.8630079Z ##[group]Run actions/setup-java@v4
+2026-12-22T19:51:32.8630481Z with:
+2026-12-22T19:51:32.8630967Z   distribution: temurin
+2026-12-22T19:51:32.8631256Z   java-version: 21
+2026-12-22T19:51:32.8631516Z   java-package: jdk
+2026-12-22T19:51:32.8631780Z   check-latest: false
+2026-12-22T19:51:32.8632324Z   server-id: github
+2026-12-22T19:51:32.8632622Z   server-username: GITHUB_ACTOR
+2026-12-22T19:51:32.8632957Z   server-password: GITHUB_TOKEN
+2026-12-22T19:51:32.8633274Z   overwrite-settings: true
+2026-12-22T19:51:32.8633570Z   job-status: success
+2026-12-22T19:51:32.8636042Z   token: ***
+2026-12-22T19:51:32.8636308Z ##[endgroup]
+2026-12-22T19:51:33.0370187Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-12-22T19:51:33.0378486Z ##[group]Installed distributions
+2026-12-22T19:51:33.0417144Z Resolved Java 21.0.13+2 from tool-cache
+2026-12-22T19:51:33.0417870Z Setting Java 21.0.13+2 as the default
+2026-12-22T19:51:33.0427414Z (node:2810) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-22T19:51:33.0428686Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-22T19:51:33.0431463Z Creating toolchains.xml for JDK version 21 from temurin
+2026-12-22T19:51:33.0505105Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-22T19:51:33.0505610Z 
+2026-12-22T19:51:33.0505811Z Java configuration:
+2026-12-22T19:51:33.0506248Z   Distribution: temurin
+2026-12-22T19:51:33.0506697Z   Version: 21.0.13+2
+2026-12-22T19:51:33.0507340Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-22T19:51:33.0527502Z 
+2026-12-22T19:51:33.0528293Z ##[endgroup]
+2026-12-22T19:51:33.0546774Z Creating settings.xml with server-id: github
+2026-12-22T19:51:33.0564101Z Writing to /home/runner/.m2/settings.xml
+2026-12-22T19:51:33.0684509Z ##[group]Run SDKMANAGER=$(find "$ANDROID_HOME" -name sdkmanager -type f 2>/dev/null | head -1)
+2026-12-22T19:51:33.0685390Z [36;1mSDKMANAGER=$(find "$ANDROID_HOME" -name sdkmanager -type f 2>/dev/null | head -1)[0m
+2026-12-22T19:51:33.0685911Z [36;1mecho "SDKMANAGER=$SDKMANAGER"[0m
+2026-12-22T19:51:33.0686318Z [36;1myes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true[0m
+2026-12-22T19:51:33.0716254Z shell: /usr/bin/bash -e {0}
+2026-12-22T19:51:33.0716600Z env:
+2026-12-22T19:51:33.0716955Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-22T19:51:33.0717481Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-22T19:51:33.0717881Z ##[endgroup]
+2026-12-22T19:51:57.9671605Z SDKMANAGER=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
+2026-12-22T19:52:06.0696225Z yes: standard output: Broken pipe
+2026-12-22T19:52:06.0773594Z ##[group]Run SDKMANAGER=$(find "$ANDROID_HOME" -name sdkmanager -type f 2>/dev/null | head -1)
+2026-12-22T19:52:06.0774250Z [36;1mSDKMANAGER=$(find "$ANDROID_HOME" -name sdkmanager -type f 2>/dev/null | head -1)[0m
+2026-12-22T19:52:06.0774863Z [36;1mecho "--- installing platform-tools, build-tools;36.0.0, platforms;android-37 ---"[0m
+2026-12-22T19:52:06.0775843Z [36;1m"$SDKMANAGER" --install "platform-tools" "build-tools;36.0.0" "platforms;android-37" 2>&1 | tail -10 || echo "WARN: one or more packages failed to install (android-37 may be preview); relying on AGP auto-download"[0m
+2026-12-22T19:52:06.0776757Z [36;1mecho "--- installed platforms ---"[0m
+2026-12-22T19:52:06.0777086Z [36;1mls "$ANDROID_HOME/platforms" 2>/dev/null || true[0m
+2026-12-22T19:52:06.0801404Z shell: /usr/bin/bash -e {0}
+2026-12-22T19:52:06.0801663Z env:
+2026-12-22T19:52:06.0802225Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-22T19:52:06.0802788Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-22T19:52:06.0803179Z ##[endgroup]
+2026-12-22T19:52:06.6573191Z --- installing platform-tools, build-tools;36.0.0, platforms;android-37 ---
+2026-12-22T19:52:08.4793864Z Loading package information...                                                  
+2026-12-22T19:52:08.4795341Z Loading local repository...                                                     
+2026-12-22T19:52:08.4806529Z [                                       ] 3% Loading local repository...        
+2026-12-22T19:52:08.4807245Z [                                       ] 3% Fetch remote repository...         
+2026-12-22T19:52:08.4808009Z [=                                      ] 3% Fetch remote repository...         
+2026-12-22T19:52:08.4808828Z [=                                      ] 4% Fetch remote repository...         
+2026-12-22T19:52:08.4809299Z [=                                      ] 5% Fetch remote repository...         
+2026-12-22T19:52:08.4809748Z [==                                     ] 5% Fetch remote repository...         
+2026-12-22T19:52:08.4810171Z [==                                     ] 6% Fetch remote repository...         
+2026-12-22T19:52:08.4810581Z [==                                     ] 7% Fetch remote repository...         
+2026-12-22T19:52:08.4810995Z [==                                     ] 7% Computing updates...               
+2026-12-22T19:52:08.4811424Z [===                                    ] 8% Computing updates...               
+2026-12-22T19:52:08.4811845Z [===                                    ] 10% Computing updates...              
+2026-12-22T19:52:08.4812415Z                                                                                 
+2026-12-22T19:52:08.4812778Z Warning: Failed to find package 'platforms;android-37'
+2026-12-22T19:52:08.4813186Z [===                                    ] 10% Computing updates...              
+2026-12-22T19:52:08.4813736Z --- installed platforms ---
+2026-12-22T19:52:08.4833021Z android-34
+2026-12-22T19:52:08.4833429Z android-34-ext10
+2026-12-22T19:52:08.4833736Z android-34-ext11
+2026-12-22T19:52:08.4833961Z android-34-ext12
+2026-12-22T19:52:08.4834236Z android-34-ext8
+2026-12-22T19:52:08.4834593Z android-35
+2026-12-22T19:52:08.4834926Z android-35-ext14
+2026-12-22T19:52:08.4835276Z android-35-ext15
+2026-12-22T19:52:08.4835561Z android-36
+2026-12-22T19:52:08.4835895Z android-36-ext18
+2026-12-22T19:52:08.4836202Z android-36-ext19
+2026-12-22T19:52:08.4836510Z android-36.1
+2026-12-22T19:52:08.4836856Z android-37.0
+2026-12-22T19:52:08.4837206Z android-37.1
+2026-12-22T19:52:08.4837528Z android-37.2
+2026-12-22T19:52:08.4837866Z android-37.2-beta1
+2026-12-22T19:52:08.4838240Z android-37.2-beta2
+2026-12-22T19:52:08.4838554Z android-37.2-beta3
+2026-12-22T19:52:08.4838968Z android-37.2-ext25
+2026-12-22T19:52:08.4839199Z android-38.0-beta1
+2026-12-22T19:52:08.4869042Z ##[group]Run ./gradlew clean :app:assembleDebug --no-daemon --stacktrace
+2026-12-22T19:52:08.4869547Z [36;1m./gradlew clean :app:assembleDebug --no-daemon --stacktrace[0m
+2026-12-22T19:52:08.4891911Z shell: /usr/bin/bash -e {0}
+2026-12-22T19:52:08.4892410Z env:
+2026-12-22T19:52:08.4892725Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-22T19:52:08.4893206Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-22T19:52:08.4893593Z ##[endgroup]
+2026-12-22T19:52:08.6076510Z Downloading https://services.gradle.org/distributions/gradle-9.7.0-bin.zip
+2026-12-22T19:52:09.8451846Z ..............10%..............20%..............30%...............40%..............50%...............60%..............70%..............80%...............90%..............100%
+2026-12-22T19:52:11.2076865Z 
+2026-12-22T19:52:11.2091332Z Welcome to Gradle 9.7.0!
+2026-12-22T19:52:11.2091656Z 
+2026-12-22T19:52:11.2091865Z Here are the highlights of this release:
+2026-12-22T19:52:11.2092461Z  - Isolated Projects graduates to incubating
+2026-12-22T19:52:11.2092792Z  - Broader Configuration Cache compatibility
+2026-12-22T19:52:11.2093097Z  - More source locations in problem reports
+2026-12-22T19:52:11.2093291Z 
+2026-12-22T19:52:11.2093485Z For more details see https://docs.gradle.org/9.7.0/release-notes.html
+2026-12-22T19:52:11.3073255Z 
+2026-12-22T19:52:11.3074921Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-22T19:52:12.6071918Z Daemon will be stopped at the end of the build 
+2026-12-22T19:52:14.0088797Z Calculating task graph as no cached configuration is available for tasks: clean :app:assembleDebug
+2026-12-22T19:52:55.0075317Z 
+2026-12-22T19:52:55.0086753Z > Configure project :app
+2026-12-22T19:52:55.0087629Z WARNING: The option setting 'android.builtInKotlin=false' is deprecated.
+2026-12-22T19:52:55.0088399Z The current default is 'true'.
+2026-12-22T19:52:55.0088963Z It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-22T19:52:55.0090167Z Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+2026-12-22T19:52:55.0091151Z WARNING: The option setting 'android.newDsl=false' is deprecated.
+2026-12-22T19:52:55.0091561Z The current default is 'true'.
+2026-12-22T19:52:55.0094035Z It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-22T19:52:56.2102604Z Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+2026-12-22T19:52:56.2104122Z WARNING: API 'applicationVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
+2026-12-22T19:52:56.2123817Z It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-22T19:52:56.2125124Z The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding 
+2026-12-22T19:52:56.2126218Z     android.newDsl=false
+2026-12-22T19:52:56.2126930Z to this project's gradle.properties file.
+2026-12-22T19:52:56.2156427Z For more information, see http://developer.android.com/build/r/new-dsl.
+2026-12-22T19:52:56.2192854Z 
+2026-12-22T19:52:56.2233690Z To determine what is calling applicationVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
+2026-12-22T19:52:56.2235592Z Add android.sync.suppressAgpWarnings=DEPRECATED_DSL to the gradle.properties file to suppress this warning.
+2026-12-22T19:52:56.2266214Z WARNING: API 'testVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
+2026-12-22T19:52:56.2293207Z It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-22T19:52:56.2319153Z The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding 
+2026-12-22T19:52:56.2333853Z     android.newDsl=false
+2026-12-22T19:52:56.2353346Z to this project's gradle.properties file.
+2026-12-22T19:52:56.2363135Z For more information, see http://developer.android.com/build/r/new-dsl.
+2026-12-22T19:52:56.2392474Z 
+2026-12-22T19:52:56.2412181Z To determine what is calling testVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
+2026-12-22T19:52:56.2436561Z Add android.sync.suppressAgpWarnings=DEPRECATED_DSL to the gradle.properties file to suppress this warning.
+2026-12-22T19:52:56.2438245Z WARNING: API 'unitTestVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
+2026-12-22T19:52:56.2439350Z It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-22T19:52:56.2440328Z The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding 
+2026-12-22T19:52:56.2441401Z     android.newDsl=false
+2026-12-22T19:52:56.2443002Z to this project's gradle.properties file.
+2026-12-22T19:52:56.2443914Z For more information, see http://developer.android.com/build/r/new-dsl.
+2026-12-22T19:52:56.2446828Z 
+2026-12-22T19:52:56.2447822Z To determine what is calling unitTestVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
+2026-12-22T19:52:56.2449376Z Add android.sync.suppressAgpWarnings=DEPRECATED_DSL to the gradle.properties file to suppress this warning.
+2026-12-22T19:53:00.2075079Z w: file:///home/runner/work/AndroidHarness/AndroidHarness/app/build.gradle.kts:42:1: 'fun Project.android(configure: Action<BaseAppModuleExtension>): Unit' is deprecated. Replaced by com.android.build.api.dsl.ApplicationExtension.
+2026-12-22T19:53:00.2078460Z This class is not used for the public extensions in AGP when android.newDsl=true, which is the default in AGP 9.0, and will be removed in AGP 10.0.
+2026-12-22T19:53:00.3093708Z app: NDK 27.2.12479018 not found, configuring without native code (libharness_local.so)
+2026-12-22T19:53:01.5080046Z w: ⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage
+2026-12-22T19:53:01.5080994Z The 'org.jetbrains.kotlin.android' plugin in project ':app' is no longer required for Kotlin support since AGP 9.0.
+2026-12-22T19:53:01.5082325Z Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+2026-12-22T19:53:01.5083359Z See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+2026-12-22T19:53:01.5083798Z 
+2026-12-22T19:53:44.8104234Z 
+2026-12-22T19:53:44.8124871Z > Task :app:preBuild UP-TO-DATE
+2026-12-22T19:53:44.8125801Z > Task :app:generateDebugAssets UP-TO-DATE
+2026-12-22T19:53:44.8128149Z > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-22T19:53:44.8128997Z > Task :app:preDebugBuild UP-TO-DATE
+2026-12-22T19:53:44.8150304Z > Task :app:clean UP-TO-DATE
+2026-12-22T19:53:44.9083475Z > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+2026-12-22T19:53:45.1095997Z > Task :app:generateDebugResources
+2026-12-22T19:53:45.1119037Z > Task :app:generateDebugBuildConfig
+2026-12-22T19:53:46.5075158Z > Task :app:javaPreCompileDebug
+2026-12-22T19:53:52.4070979Z > Task :app:packageDebugResources
+2026-12-22T19:53:54.7073376Z > Task :app:processDebugNavigationResources
+2026-12-22T19:53:55.1073619Z > Task :app:mergeDebugAssets
+2026-12-22T19:53:55.3103115Z > Task :app:compileDebugAidl
+2026-12-22T19:53:56.0092538Z > Task :app:compressDebugAssets
+2026-12-22T19:53:56.0093579Z > Task :app:parseDebugLocalResources
+2026-12-22T19:53:56.0120329Z > Task :app:desugarDebugFileDependencies
+2026-12-22T19:53:56.4087437Z > Task :app:generateDebugRFile
+2026-12-22T19:53:56.4114066Z > Task :app:checkDebugAarMetadata
+2026-12-22T19:53:56.4165319Z > Task :app:mapDebugSourceSetPaths
+2026-12-22T19:53:56.7094340Z > Task :app:compileDebugNavigationResources
+2026-12-22T19:53:57.7124903Z > Task :app:generateDebugGlobalSynthetics
+2026-12-22T19:53:57.8083280Z > Task :app:createDebugCompatibleScreenManifests
+2026-12-22T19:53:57.8092841Z > Task :app:extractDeepLinksDebug
+2026-12-22T19:53:59.7092910Z > Task :app:processDebugMainManifest
+2026-12-22T19:54:00.1071055Z > Task :app:processDebugManifest
+2026-12-22T19:54:00.2071196Z > Task :app:processDebugManifestForPackage
+2026-12-22T19:54:00.2077509Z > Task :app:mergeDebugJniLibFolders
+2026-12-22T19:54:02.3094441Z > Task :app:mergeDebugNativeLibs
+2026-12-22T19:54:02.7132602Z 
+2026-12-22T19:54:02.7146108Z > Task :app:stripDebugDebugSymbols
+2026-12-22T19:54:02.7147560Z Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libconscrypt_jni.so, libdatastore_shared_counter.so, libmlkit_google_ocr_pipeline.so. Run with --info option to learn more.
+2026-12-22T19:54:05.6092458Z 
+2026-12-22T19:54:05.6123315Z > Task :app:validateSigningDebug
+2026-12-22T19:54:05.6203225Z > Task :app:writeDebugAppMetadata
+2026-12-22T19:54:05.6243162Z > Task :app:writeDebugSigningConfigVersions
+2026-12-22T19:54:06.9075471Z > Task :app:checkDebugDuplicateClasses
+2026-12-22T19:54:07.5113246Z > Task :app:mergeLibDexDebug
+2026-12-22T19:54:13.1076120Z > Task :app:mergeDebugResources
+2026-12-22T19:54:20.5075037Z > Task :app:processDebugResources
+2026-12-22T19:54:26.4103129Z > Task :app:kspDebugKotlin
+2026-12-22T19:54:36.9113195Z > Task :app:mergeExtDexDebug
+2026-12-22T19:55:41.0113089Z > Task :app:compileDebugKotlin
+2026-12-22T19:57:49.8074423Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/tools/PersistentAgentTools.kt:50:78 Unresolved reference 'toBooleanOrNull'.
+2026-12-22T19:57:49.8124337Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/tools/PersistentAgentTools.kt:51:92 Unresolved reference 'toBooleanOrNull'.
+2026-12-22T19:57:49.8127247Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/tools/PersistentAgentTools.kt:64:25 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'String?'.
+2026-12-22T19:57:49.8130163Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/tools/PersistentAgentTools.kt:64:43 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'String?'.
+2026-12-22T19:57:49.8133022Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/tools/PersistentAgentTools.kt:67:28 Argument type mismatch: actual type is 'String?', but 'String' was expected.
+2026-12-22T19:57:49.9075645Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/tools/PersistentAgentTools.kt:68:28 Argument type mismatch: actual type is 'String?', but 'String' was expected.
+2026-12-22T19:57:49.9084238Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/tools/PersistentAgentTools.kt:84:23 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'String?'.
+2026-12-22T19:57:49.9103174Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/tools/PersistentAgentTools.kt:85:43 Argument type mismatch: actual type is 'String?', but 'String' was expected.
+2026-12-22T19:57:49.9106160Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/tools/PersistentAgentTools.kt:87:44 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'String?'.
+2026-12-22T19:57:49.9109181Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/tools/PersistentAgentTools.kt:88:44 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'String?'.
+2026-12-22T19:57:49.9112316Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/tools/PersistentAgentTools.kt:102:23 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'String?'.
+2026-12-22T19:57:49.9115725Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/tools/PersistentAgentTools.kt:103:43 Argument type mismatch: actual type is 'String?', but 'String' was expected.
+2026-12-22T19:57:49.9118455Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/tools/PersistentAgentTools.kt:109:23 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'String?'.
+2026-12-22T19:57:49.9121010Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/tools/PersistentAgentTools.kt:110:36 Argument type mismatch: actual type is 'String?', but 'String' was expected.
+2026-12-22T19:57:49.9123849Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/tools/PersistentAgentTools.kt:122:23 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'String?'.
+2026-12-22T19:57:49.9126517Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/tools/PersistentAgentTools.kt:123:44 Argument type mismatch: actual type is 'String?', but 'String' was expected.
+2026-12-22T19:57:49.9129447Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/tools/PersistentAgentTools.kt:127:23 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'String?'.
+2026-12-22T19:57:49.9132401Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/tools/PersistentAgentTools.kt:127:43 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'String?'.
+2026-12-22T19:57:49.9135152Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/tools/Tool.kt:218:69 No parameter with name 'sessionId' found.
+2026-12-22T19:57:49.9137244Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:16:35 Unresolved reference 'ModelPool'.
+2026-12-22T19:57:49.9139354Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:21:11 Unresolved reference 'ModelPool'.
+2026-12-22T19:57:49.9142371Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:26:17 Type 'State<uninferred ??? (Unknown type for type parameter T)>' has no method 'getValue(Nothing?, KProperty0<*>)', so it cannot serve as a delegate.
+2026-12-22T19:57:49.9145089Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:26:25 Unresolved reference 'entries'.
+2026-12-22T19:57:49.9147118Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:26:33 Cannot infer type for type parameter 'T'. Specify it explicitly.
+2026-12-22T19:57:49.9149389Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:26:76 Cannot infer type for type parameter 'T'. Specify it explicitly.
+2026-12-22T19:57:49.9151481Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:27:25 Unresolved reference 'remember'.
+2026-12-22T19:57:49.9153888Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:28:28 Cannot infer type for value parameter 'entry'. Specify it explicitly.
+2026-12-22T19:57:49.9156178Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:29:19 Function invocation 'label()' expected.
+2026-12-22T19:57:49.9158620Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:29:25 Cannot infer type for type parameter 'C'. Specify it explicitly.
+2026-12-22T19:57:49.9160719Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:29:25 Cannot infer type for type parameter 'R'. Specify it explicitly.
+2026-12-22T19:57:49.9163206Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:29:25 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+2026-12-22T19:57:49.9165082Z fun <C : CharSequence, R, R> C.ifBlank(defaultValue: () -> R): R
+2026-12-22T19:57:49.9166376Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:29:44 Unresolved reference 'providerId'.
+2026-12-22T19:57:49.9168420Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:29:64 Unresolved reference 'modelId'.
+2026-12-22T19:57:49.9170509Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:41:41 Unresolved reference 'settings_anchor_model_pool'.
+2026-12-22T19:57:49.9174083Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:45:41 Unresolved reference 'settings_model_pool_desc'.
+2026-12-22T19:57:49.9176250Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:52:41 Unresolved reference 'settings_model_pool_empty'.
+2026-12-22T19:57:49.9179029Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:58:31 Cannot infer type for value parameter 'entry'. Specify it explicitly.
+2026-12-22T19:57:49.9181819Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:59:17 @Composable invocations can only happen from the context of a @Composable function
+2026-12-22T19:57:49.9184360Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:67:40 Function invocation 'label()' expected.
+2026-12-22T19:57:49.9186745Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:67:46 Cannot infer type for type parameter 'C'. Specify it explicitly.
+2026-12-22T19:57:49.9189215Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:67:46 Cannot infer type for type parameter 'R'. Specify it explicitly.
+2026-12-22T19:57:49.9191943Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:67:46 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+2026-12-22T19:57:49.9194118Z fun <C : CharSequence, R, R> C.ifBlank(defaultValue: () -> R): R
+2026-12-22T19:57:49.9195685Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:67:65 Unresolved reference 'providerId'.
+2026-12-22T19:57:49.9197917Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:67:85 Unresolved reference 'modelId'.
+2026-12-22T19:57:49.9200278Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:69:42 Unresolved reference 'providerId'.
+2026-12-22T19:57:49.9202775Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:69:64 Unresolved reference 'modelId'.
+2026-12-22T19:57:49.9205259Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:75:35 Function invocation 'label()' expected.
+2026-12-22T19:57:49.9207686Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:75:41 Cannot infer type for type parameter 'T'. Specify it explicitly.
+2026-12-22T19:57:49.9210563Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:75:41 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+2026-12-22T19:57:49.9212925Z fun <T> T.takeIf(predicate: (T) -> Boolean): T?
+2026-12-22T19:57:49.9214111Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:75:48 Cannot infer type for type parameter 'T'. Specify it explicitly.
+2026-12-22T19:57:49.9215819Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:76:62 Unresolved reference 'caption'.
+2026-12-22T19:57:49.9217338Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:82:61 Unresolved reference 'id'.
+2026-12-22T19:57:49.9218408Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:85:61 Unresolved reference 'Edit'.
+2026-12-22T19:57:49.9219471Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:90:56 Unresolved reference 'id'.
+2026-12-22T19:57:49.9221020Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/ModelPoolSection.kt:93:47 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+2026-12-22T19:57:49.9222093Z val Icons.Rounded.Delete: ImageVector
+2026-12-22T19:57:49.9222879Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:32:31 Unresolved reference 'collectAsState'.
+2026-12-22T19:57:49.9224037Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:32:58 Unresolved reference 'it'.
+2026-12-22T19:57:49.9225129Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:32:72 Unresolved reference 'it'.
+2026-12-22T19:57:49.9226343Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:42:41 Unresolved reference 'settings_anchor_persistent_agents'.
+2026-12-22T19:57:49.9227545Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:50:49 Unresolved reference 'Add'.
+2026-12-22T19:57:49.9228747Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:57:41 Unresolved reference 'settings_persistent_agents_empty'.
+2026-12-22T19:57:49.9230066Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:63:30 Cannot infer type for value parameter 'agent'. Specify it explicitly.
+2026-12-22T19:57:49.9231453Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:64:17 @Composable invocations can only happen from the context of a @Composable function
+2026-12-22T19:57:49.9232934Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:67:26 Unresolved reference 'clickable'.
+2026-12-22T19:57:49.9234235Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:67:52 Unresolved reference 'enabled'.
+2026-12-22T19:57:49.9235526Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:67:94 Unresolved reference 'id'.
+2026-12-22T19:57:49.9236667Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:68:42 Unresolved reference 'enabled'.
+2026-12-22T19:57:49.9237822Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:74:40 Unresolved reference 'name'.
+2026-12-22T19:57:49.9238957Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:76:43 Unresolved reference 'role'.
+2026-12-22T19:57:49.9240223Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:88:62 Unresolved reference 'caption'.
+2026-12-22T19:57:49.9241358Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:94:45 Unresolved reference 'enabled'.
+2026-12-22T19:57:49.9242603Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:95:69 Unresolved reference 'id'.
+2026-12-22T19:57:49.9243809Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:96:45 Unresolved reference 'enabled'.
+2026-12-22T19:57:49.9244936Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:99:62 Unresolved reference 'id'.
+2026-12-22T19:57:49.9246078Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:102:61 Unresolved reference 'Message'.
+2026-12-22T19:57:49.9247200Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:107:61 Unresolved reference 'id'.
+2026-12-22T19:57:49.9248548Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:110:47 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+2026-12-22T19:57:49.9249495Z val Icons.Rounded.Delete: ImageVector
+2026-12-22T19:57:49.9250384Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:124:20 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'String?'.
+2026-12-22T19:57:49.9251910Z e: file:///home/runner/work/AndroidHarness/AndroidHarness/app/src/main/java/com/androidharness/app/ui/settings/PersistentAgentsSection.kt:125:25 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'String?'.
+2026-12-22T19:57:50.0072675Z 
+2026-12-22T19:57:50.0072704Z 
+2026-12-22T19:57:50.0080244Z FAILURE: Build failed with an exception.
+2026-12-22T19:57:50.0142767Z 
+2026-12-22T19:57:50.0143273Z > Task :app:compileDebugKotlin FAILED
+2026-12-22T19:57:50.0162735Z 
+2026-12-22T19:57:50.0182943Z * What went wrong:
+2026-12-22T19:57:50.0194198Z [Incubating] Problems report is available at: file:///home/runner/work/AndroidHarness/AndroidHarness/build/reports/problems/problems-report.html
+2026-12-22T19:57:50.0195837Z Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'org.jetbrains.kotlin.android').
+2026-12-22T19:57:50.0196777Z 34 actionable tasks: 33 executed, 1 up-to-date
+2026-12-22T19:57:50.0223525Z > A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+2026-12-22T19:57:50.0233300Z    > Compilation error. See log for more details
+2026-12-22T19:57:50.0246835Z 
+2026-12-22T19:57:50.0247280Z * Try:
+2026-12-22T19:57:50.0271061Z > Run with --info or --debug option to get more log output.
+2026-12-22T19:57:50.0285552Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+2026-12-22T19:57:50.0286523Z > Get more help at https://help.gradle.org.
+2026-12-22T19:57:50.0286956Z 
+2026-12-22T19:57:50.0287370Z * Exception is:
+2026-12-22T19:57:50.0295786Z org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'org.jetbrains.kotlin.android').
+2026-12-22T19:57:50.0297585Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+2026-12-22T19:57:50.0298646Z 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+2026-12-22T19:57:50.0299761Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+2026-12-22T19:57:50.0301288Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
+2026-12-22T19:57:50.0303103Z 	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
+2026-12-22T19:57:50.0304807Z 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+2026-12-22T19:57:50.0307066Z 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+2026-12-22T19:57:50.0308753Z 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+2026-12-22T19:57:50.0310238Z 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+2026-12-22T19:57:50.0311811Z 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+2026-12-22T19:57:50.0313434Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+2026-12-22T19:57:50.0314852Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+2026-12-22T19:57:50.0316245Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+2026-12-22T19:57:50.0317705Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+2026-12-22T19:57:50.0319605Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+2026-12-22T19:57:50.0320947Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-22T19:57:50.0352852Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-22T19:57:50.0354459Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-22T19:57:50.0355946Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-22T19:57:50.0357353Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+2026-12-22T19:57:50.0358784Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+2026-12-22T19:57:50.0360224Z 	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
+2026-12-22T19:57:50.0361483Z 	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
+2026-12-22T19:57:50.0363120Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
+2026-12-22T19:57:50.0365677Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
+2026-12-22T19:57:50.0367566Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
+2026-12-22T19:57:50.0369271Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+2026-12-22T19:57:50.0370910Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
+2026-12-22T19:57:50.0373051Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
+2026-12-22T19:57:50.0374699Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+2026-12-22T19:57:50.0376024Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+2026-12-22T19:57:50.0377244Z 	at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:111)
+2026-12-22T19:57:50.0378621Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.executeWithServices(DefaultTaskExecutionGraph.java:146)
+2026-12-22T19:57:50.0380147Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.execute(DefaultTaskExecutionGraph.java:131)
+2026-12-22T19:57:50.0381500Z 	at org.gradle.execution.SelectedTaskExecutionAction.execute(SelectedTaskExecutionAction.java:35)
+2026-12-22T19:57:50.0383906Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:54)
+2026-12-22T19:57:50.0385700Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:43)
+2026-12-22T19:57:50.0387554Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+2026-12-22T19:57:50.0389420Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+2026-12-22T19:57:50.0391130Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-22T19:57:50.0392804Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-22T19:57:50.0394324Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-22T19:57:50.0395810Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-22T19:57:50.0397302Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+2026-12-22T19:57:50.0398918Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
+2026-12-22T19:57:50.0400677Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$0(DefaultBuildLifecycleController.java:323)
+2026-12-22T19:57:50.0402375Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:324)
+2026-12-22T19:57:50.0403907Z 	at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$0(StateTransitionController.java:235)
+2026-12-22T19:57:50.0405228Z 	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:45)
+2026-12-22T19:57:50.0406519Z 	at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:235)
+2026-12-22T19:57:50.0408126Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:314)
+2026-12-22T19:57:50.0409857Z 	at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
+2026-12-22T19:57:50.0412119Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$runAndReleaseLocks$0(DefaultWorkerLeaseService.java:302)
+2026-12-22T19:57:50.0413522Z 	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
+2026-12-22T19:57:50.0414867Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAndReleaseLocks(DefaultWorkerLeaseService.java:300)
+2026-12-22T19:57:50.0416303Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:296)
+2026-12-22T19:57:50.0417765Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:288)
+2026-12-22T19:57:50.0419337Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:131)
+2026-12-22T19:57:50.0420757Z 	at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:182)
+2026-12-22T19:57:50.0422368Z 	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:199)
+2026-12-22T19:57:50.0423892Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+2026-12-22T19:57:50.0425335Z 	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:199)
+2026-12-22T19:57:50.0426918Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
+2026-12-22T19:57:50.0428320Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+2026-12-22T19:57:50.0430550Z Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+2026-12-22T19:57:50.0433106Z 	at org.gradle.workers.internal.DefaultWorkerExecutor$WorkItemExecution.waitForCompletion(DefaultWorkerExecutor.java:273)
+2026-12-22T19:57:50.0434874Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.lambda$waitForItemsAndGatherFailures$2(DefaultAsyncWorkTracker.java:132)
+2026-12-22T19:57:50.0436035Z 	at org.gradle.internal.Factories$1.create(Factories.java:30)
+2026-12-22T19:57:50.0437281Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$withoutLocksBlocking$0(DefaultWorkerLeaseService.java:412)
+2026-12-22T19:57:50.0438703Z 	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
+2026-12-22T19:57:50.0440110Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocksBlocking(DefaultWorkerLeaseService.java:407)
+2026-12-22T19:57:50.0441568Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.blocking(DefaultWorkerLeaseService.java:257)
+2026-12-22T19:57:50.0443132Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.blocking(DefaultWorkerLeaseService.java:239)
+2026-12-22T19:57:50.0444646Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.lambda$waitForItemsAndGatherFailures$1(DefaultAsyncWorkTracker.java:128)
+2026-12-22T19:57:50.0445885Z 	at org.gradle.internal.Factories$1.create(Factories.java:30)
+2026-12-22T19:57:50.0447186Z 	at org.gradle.internal.resources.AbstractResourceLockRegistry.whileDisallowingLockChanges(AbstractResourceLockRegistry.java:51)
+2026-12-22T19:57:50.0449074Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.whileDisallowingProjectLockChanges(DefaultWorkerLeaseService.java:262)
+2026-12-22T19:57:50.0450895Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:127)
+2026-12-22T19:57:50.0452725Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:93)
+2026-12-22T19:57:50.0454208Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForAll(DefaultAsyncWorkTracker.java:79)
+2026-12-22T19:57:50.0455599Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForCompletion(DefaultAsyncWorkTracker.java:67)
+2026-12-22T19:57:50.0457063Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:267)
+2026-12-22T19:57:50.0458411Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+2026-12-22T19:57:50.0459931Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+2026-12-22T19:57:50.0461384Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-22T19:57:50.0463083Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-22T19:57:50.0464612Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-22T19:57:50.0466147Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-22T19:57:50.0467619Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+2026-12-22T19:57:50.0468997Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:244)
+2026-12-22T19:57:50.0470365Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:227)
+2026-12-22T19:57:50.0471891Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:210)
+2026-12-22T19:57:50.0473429Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:176)
+2026-12-22T19:57:50.0474664Z 	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:167)
+2026-12-22T19:57:50.0476049Z 	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
+2026-12-22T19:57:50.0477130Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:137)
+2026-12-22T19:57:50.0478156Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:134)
+2026-12-22T19:57:50.0479611Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+2026-12-22T19:57:50.0481593Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+2026-12-22T19:57:50.0483483Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-22T19:57:50.0485009Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-22T19:57:50.0486560Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-22T19:57:50.0488100Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-22T19:57:50.0489651Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+2026-12-22T19:57:50.0490965Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:134)
+2026-12-22T19:57:50.0492243Z 	at org.gradle.internal.execution.steps.ExecuteStep$Mutable.execute(ExecuteStep.java:80)
+2026-12-22T19:57:50.0493509Z 	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+2026-12-22T19:57:50.0494780Z 	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+2026-12-22T19:57:50.0495870Z 	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+2026-12-22T19:57:50.0497189Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
+2026-12-22T19:57:50.0498768Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
+2026-12-22T19:57:50.0500435Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:67)
+2026-12-22T19:57:50.0502500Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:39)
+2026-12-22T19:57:50.0503908Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-22T19:57:50.0505231Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:42)
+2026-12-22T19:57:50.0506906Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:24)
+2026-12-22T19:57:50.0508673Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+2026-12-22T19:57:50.0510520Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+2026-12-22T19:57:50.0512369Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
+2026-12-22T19:57:50.0513984Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
+2026-12-22T19:57:50.0515309Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-22T19:57:50.0516591Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+2026-12-22T19:57:50.0518047Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeAndStoreInCache(BuildCacheStep.java:145)
+2026-12-22T19:57:50.0519489Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$3(BuildCacheStep.java:104)
+2026-12-22T19:57:50.0520908Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$1(BuildCacheStep.java:104)
+2026-12-22T19:57:50.0522263Z 	at org.gradle.internal.Try$Success.map(Try.java:170)
+2026-12-22T19:57:50.0523222Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithCache(BuildCacheStep.java:88)
+2026-12-22T19:57:50.0524494Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$0(BuildCacheStep.java:75)
+2026-12-22T19:57:50.0525480Z 	at org.gradle.internal.Either$Left.fold(Either.java:116)
+2026-12-22T19:57:50.0526397Z 	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+2026-12-22T19:57:50.0527526Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
+2026-12-22T19:57:50.0528685Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
+2026-12-22T19:57:50.0530077Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:46)
+2026-12-22T19:57:50.0531732Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:35)
+2026-12-22T19:57:50.0533330Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-22T19:57:50.0534568Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+2026-12-22T19:57:50.0535944Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+2026-12-22T19:57:50.0537254Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+2026-12-22T19:57:50.0538516Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+2026-12-22T19:57:50.0540121Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+2026-12-22T19:57:50.0542269Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+2026-12-22T19:57:50.0544212Z 	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:70)
+2026-12-22T19:57:50.0545986Z 	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:32)
+2026-12-22T19:57:50.0547841Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:69)
+2026-12-22T19:57:50.0549882Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:37)
+2026-12-22T19:57:50.0551460Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
+2026-12-22T19:57:50.0553031Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
+2026-12-22T19:57:50.0554365Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-22T19:57:50.0555557Z 	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:79)
+2026-12-22T19:57:50.0556879Z 	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:65)
+2026-12-22T19:57:50.0558103Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:105)
+2026-12-22T19:57:50.0559270Z 	at org.gradle.internal.execution.steps.ValidateStep$Mutable.execute(ValidateStep.java:65)
+2026-12-22T19:57:50.0560939Z 	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.executeMutable(CaptureMutableStateBeforeExecutionStep.java:86)
+2026-12-22T19:57:50.0563229Z 	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:65)
+2026-12-22T19:57:50.0565235Z 	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:45)
+2026-12-22T19:57:50.0567175Z 	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeWithNonEmptySources(SkipEmptyMutableWorkStep.java:210)
+2026-12-22T19:57:50.0569372Z 	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:90)
+2026-12-22T19:57:50.0571046Z 	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:53)
+2026-12-22T19:57:50.0572577Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-22T19:57:50.0574089Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+2026-12-22T19:57:50.0575970Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:36)
+2026-12-22T19:57:50.0577863Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:23)
+2026-12-22T19:57:50.0579140Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-22T19:57:50.0580472Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
+2026-12-22T19:57:50.0582168Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
+2026-12-22T19:57:50.0583508Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-22T19:57:50.0584957Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$executeMutable$0(AssignMutableWorkspaceStep.java:34)
+2026-12-22T19:57:50.0586450Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:305)
+2026-12-22T19:57:50.0587978Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:30)
+2026-12-22T19:57:50.0589683Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:21)
+2026-12-22T19:57:50.0591042Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-22T19:57:50.0592456Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+2026-12-22T19:57:50.0593693Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+2026-12-22T19:57:50.0595644Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-22T19:57:50.0597550Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-22T19:57:50.0599490Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+2026-12-22T19:57:50.0601053Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+2026-12-22T19:57:50.0602530Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+2026-12-22T19:57:50.0603734Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:56)
+2026-12-22T19:57:50.0604981Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
+2026-12-22T19:57:50.0606248Z 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+2026-12-22T19:57:50.0607864Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+2026-12-22T19:57:50.0609008Z 	... 61 more
+2026-12-22T19:57:50.0609907Z Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Compilation error. See log for more details
+2026-12-22T19:57:50.0611445Z 	at org.jetbrains.kotlin.gradle.tasks.TasksUtilsKt.throwExceptionIfCompilationFailed(tasksUtils.kt:21)
+2026-12-22T19:57:50.0613203Z 	at org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork.execute(BuildToolsApiCompilationWork.kt:295)
+2026-12-22T19:57:50.0614943Z 	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:68)
+2026-12-22T19:57:50.0616193Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:64)
+2026-12-22T19:57:50.0617503Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:61)
+2026-12-22T19:57:50.0618849Z 	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:103)
+2026-12-22T19:57:50.0620250Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:61)
+2026-12-22T19:57:50.0621458Z 	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+2026-12-22T19:57:50.0622589Z 	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+2026-12-22T19:57:50.0624059Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+2026-12-22T19:57:50.0625902Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+2026-12-22T19:57:50.0627658Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-22T19:57:50.0629199Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-22T19:57:50.0630778Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-22T19:57:50.0632455Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-22T19:57:50.0633961Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+2026-12-22T19:57:50.0635462Z 	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+2026-12-22T19:57:50.0636808Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:58)
+2026-12-22T19:57:50.0638156Z 	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$1(DefaultWorkerExecutor.java:169)
+2026-12-22T19:57:50.0639813Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:191)
+2026-12-22T19:57:50.0641797Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$600(DefaultConditionalExecutionQueue.java:112)
+2026-12-22T19:57:50.0643746Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:168)
+2026-12-22T19:57:50.0645024Z 	at org.gradle.internal.Factories$1.create(Factories.java:30)
+2026-12-22T19:57:50.0646235Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$runAndReleaseLocks$0(DefaultWorkerLeaseService.java:302)
+2026-12-22T19:57:50.0647660Z 	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
+2026-12-22T19:57:50.0649029Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAndReleaseLocks(DefaultWorkerLeaseService.java:300)
+2026-12-22T19:57:50.0650619Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:296)
+2026-12-22T19:57:50.0652207Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:288)
+2026-12-22T19:57:50.0653796Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:131)
+2026-12-22T19:57:50.0655357Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:137)
+2026-12-22T19:57:50.0657048Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:163)
+2026-12-22T19:57:50.0658870Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:125)
+2026-12-22T19:57:50.0660284Z 	... 2 more
+2026-12-22T19:57:50.0660478Z 
+2026-12-22T19:57:50.0660488Z 
+2026-12-22T19:57:50.0660646Z BUILD FAILED in 5m 41s
+2026-12-22T19:57:50.1077299Z Configuration cache entry stored.
+2026-12-22T19:57:50.5205918Z ##[error]Process completed with exit code 1.
+2026-12-22T19:57:50.5335410Z Post job cleanup.
+2026-12-22T19:57:50.6791206Z (node:3496) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-22T19:57:50.6821348Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-22T19:57:50.7097187Z Post job cleanup.
+2026-12-22T19:57:50.8153152Z [command]/usr/bin/git version
+2026-12-22T19:57:50.8196424Z git version 2.56.1
+2026-12-22T19:57:50.8250381Z Temporarily overriding HOME='/home/runner/work/_temp/1064221c-813e-44b8-9d56-b4c1ac36624b' before making global git config changes
+2026-12-22T19:57:50.8251821Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T19:57:50.8255593Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/AndroidHarness/AndroidHarness
+2026-12-22T19:57:50.8314256Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T19:57:50.8362804Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T19:57:50.8732275Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T19:57:50.8761140Z http.https://github.com/.extraheader
+2026-12-22T19:57:50.8774893Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-22T19:57:50.8818646Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T19:57:50.9110792Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T19:57:50.9144485Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T19:57:50.9645679Z Cleaning up orphan processes
+2026-12-22T19:57:50.9898029Z Terminate orphan process: pid (3361) (java)
+2026-12-22T19:57:50.9967472Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

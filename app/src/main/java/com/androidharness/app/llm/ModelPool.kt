@@ -160,3 +160,37 @@ class PoolStore(private val file: File) {
         private const val TAG = "PoolStore"
     }
 }
+
+/**
+ * ModelPool is a façade over [PoolStore] that provides a simplified interface
+ * for managing a pool of models from multiple providers. It exposes the pool
+ * entries as a [StateFlow] and delegates persistence operations to [PoolStore].
+ */
+class ModelPool(private val store: PoolStore) {
+
+    /** Live view of the pool entries. */
+    val entries: StateFlow<List<PoolEntry>> = store.entries
+
+    /** Loads the pool from disk if not already loaded. */
+    suspend fun load() = store.load()
+
+    /** Adds a new entry to the pool. */
+    suspend fun append(entry: PoolEntry) = store.append(entry)
+
+    /** Removes an entry by id. */
+    suspend fun remove(id: String) = store.remove(id)
+
+    /** Updates an entry by id. */
+    suspend fun update(id: String, transform: (PoolEntry) -> PoolEntry) = store.update(id, transform)
+
+    /** Finds an entry by provider and model id. */
+    fun resolveEntry(providerId: String, modelId: String): PoolEntry? = store.resolveEntry(providerId, modelId)
+
+    /** Gets a live [ProviderConfig] for an entry. */
+    fun liveConfig(entry: PoolEntry): ProviderConfig? = store.liveConfig(entry)
+
+    companion object {
+        /** Default file name under the app private files dir. */
+        const val FILE_NAME = "model-pool.json"
+    }
+}

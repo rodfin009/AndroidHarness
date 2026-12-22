@@ -38,18 +38,18 @@ internal fun ModelPoolSection(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                stringResource(R.string.settings_anchor_model_pool),
+                "Model Pool",
                 style = MaterialTheme.typography.titleMedium,
             )
             Text(
-                stringResource(R.string.settings_model_pool_desc),
+                "Fixed list of models from any providers that agents can choose from",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         if (entries.isEmpty()) {
             Text(
-                stringResource(R.string.settings_model_pool_empty),
+                "No models in pool yet. Add some from any provider.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(16.dp, 8.dp, 16.dp, 16.dp),
