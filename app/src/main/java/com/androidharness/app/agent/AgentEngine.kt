@@ -1714,6 +1714,91 @@ class AgentEngine(
             return runs.foreground(run, emitEvent, execute)
         }
 
+        // persistent_agent spawns or messages a persistent agent; handled here, never executed directly.
+        if (call.name == "persistent_agent") {
+            if (!cavemanSettings().subagentsEnabled) return ToolResult(false, SUBAGENTS_OFF_MESSAGE)
+            val args = runCatching {
+                json.parseToJsonElement(call.argumentsJson).jsonObject
+            }.getOrNull()
+            val action = args?.get("action")?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() }
+                ?: return ToolResult(false, "persistent_agent requires an action: create|update|list|delete|message|status|worklog")
+            val id = args?.get("id")?.jsonPrimitive?.contentOrNull
+            val name = args?.get("name")?.jsonPrimitive?.contentOrNull
+            val role = args?.get("role")?.jsonPrimitive?.contentOrNull
+            val providerId = args?.get("providerId")?.jsonPrimitive?.contentOrNull
+            val model = args?.get("model")?.jsonPrimitive?.contentOrNull
+            val enabled = args?.get("enabled")?.jsonPrimitive?.booleanOrNull
+            val allowSubagents = args?.get("allowSubagents")?.jsonPrimitive?.booleanOrNull
+            val maxChildren = args?.get("maxChildren")?.jsonPrimitive?.intOrNull
+            val memoryTopic = args?.get("memoryTopic")?.jsonPrimitive?.contentOrNull
+            val prompt = args?.get("prompt")?.jsonPrimitive?.contentOrNull
+            return when (action) {
+                "list" -> ToolResult(true, runs.agents.value.joinToString("\n") { a ->
+                    "${a.name} [${a.id}] model=${a.model ?: "inherit"} subagents=${a.allowSubagents} children=${a.maxChildren} active=${a.enabled}"
+                }.ifBlank { "No persistent agents yet." })
+                "create" -> {
+                    if (name.isBlank() || role.isBlank()) return ToolResult(false, "persistent_agent create requires name and role.")
+                    val agent = PersistentAgent(
+                        id = java.util.UUID.randomUUID().toString(),
+                        name = name,
+                        role = role,
+                        providerId = providerId.takeIf { it.isNotBlank() },
+                        model = model.takeIf { it.isNotBlank() },
+                        enabled = enabled ?: true,
+                        allowSubagents = allowSubagents ?: true,
+                        maxChildren = maxChildren ?: 4,
+                        memoryTopic = memoryTopic.takeIf { it.isNotBlank() },
+                        createdAt = System.currentTimeMillis(),
+                        lastActiveAt = System.currentTimeMillis(),
+                    )
+                    runCatching { runs.upsert(agent) }.getOrElse { e ->
+                        return ToolResult(false, "Failed to create persistent agent: ${e.message}")
+                    }
+                    ToolResult(true, "Created persistent agent ${agent.name} [${agent.id}].")
+                }
+                "update" -> {
+                    if (id.isBlank()) return ToolResult(false, "persistent_agent update requires id.")
+                    val existing = runs.forId(id) ?: return ToolResult(false, "No persistent agent with id $id.")
+                    val updated = existing.copy(
+                        name = name.takeIf { it.isNotBlank() } ?: existing.name,
+                        role = role.takeIf { it.isNotBlank() } ?: existing.role,
+                        providerId = providerId.takeIf { it.isNotBlank() } ?: existing.providerId,
+                        model = model.takeIf { it.isNotBlank() } ?: existing.model,
+                        enabled = enabled ?: existing.enabled,
+                        allowSubagents = allowSubagents ?: existing.allowSubagents,
+                        maxChildren = maxChildren ?: existing.maxChildren,
+                        memoryTopic = memoryTopic.takeIf { it.isNotBlank() } ?: existing.memoryTopic,
+                    )
+                    runCatching { runs.upsert(updated) }.getOrElse { e ->
+                        return ToolResult(false, "Failed to update persistent agent: ${e.message}")
+                    }
+                    ToolResult(true, "Updated persistent agent ${updated.name} [${updated.id}].")
+                }
+                "delete" -> {
+                    if (id.isBlank()) return ToolResult(false, "persistent_agent delete requires id.")
+                    runCatching { runs.remove(id) }.getOrElse { e ->
+                        return ToolResult(false, "Failed to delete persistent agent: ${e.message}")
+                    }
+                    ToolResult(true, "Deleted persistent agent $id.")
+                }
+                "status" -> {
+                    if (id.isBlank()) return ToolResult(false, "persistent_agent status requires id.")
+                    val a = runs.forId(id) ?: return ToolResult(false, "No persistent agent with id $id.")
+                    ToolResult(true, "${a.name} [${a.id}]\nRole: ${a.role.take(80)}\nModel: ${a.model ?: "inherit leader"}\nProvider: ${a.providerId ?: "default"}\nEnabled: ${a.enabled}\nSubagents: ${a.allowSubagents} (max ${a.maxChildren})\nLast active: ${(System.currentTimeMillis() - a.lastActiveAt) / 60_000}m ago")
+                }
+                "worklog" -> {
+                    if (id.isBlank()) return ToolResult(false, "persistent_agent worklog requires id.")
+                    val log = runs.readWorklog(id, limit = 20)
+                    ToolResult(true, log.joinToString("\n") { "[$it.ts] ${it.status}: ${it.task.take(100)}" }.ifBlank { "No work log entries." })
+                }
+                "message" -> {
+                    if (id.isBlank() || prompt.isBlank()) return ToolResult(false, "persistent_agent message requires id and prompt.")
+                    ToolResult(false, "persistent_agent message dispatch is handled by the runner; use the UI or Automation to schedule agent messages.")
+                }
+                else -> ToolResult(false, "Unknown persistent_agent action: $action. Use create|update|list|delete|message|status|worklog.")
+            }
+        }
+
         // ask_user is handled by the UI, never executed here.
         if (call.name == "ask_user") {
             val args = runCatching {

@@ -379,8 +379,9 @@ class AppContainer(val appContext: Context) {
         sessionMessages = { sessions.messages(it) },
         appSettings = settings,
         plugins = pluginManager,
-        // Declared below; resolved on each call, after construction.
-        automations = com.androidharness.app.tools.AutomationToolHost(
+            persistentAgents = persistentAgents,
+            // Declared below; resolved on each call, after construction.
+            automations = com.androidharness.app.tools.AutomationToolHost(
             target = { sid ->
                 val session = sessions.session(sid)
                 val project = session?.projectId?.let { db.dao().project(it) }

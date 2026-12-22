@@ -104,6 +104,7 @@ class ToolRegistry(private val tools: List<Tool>) {
             appSettings: com.androidharness.app.data.SettingsRepository? = null,
             automations: AutomationToolHost? = null,
             plugins: com.androidharness.app.plugins.PluginManager? = null,
+            persistentAgents: com.androidharness.app.agent.PersistentAgents? = null,
         ): ToolRegistry {
             val baseTools = mutableListOf<Tool>(
                 ListDirTool(),
@@ -212,6 +213,9 @@ class ToolRegistry(private val tools: List<Tool>) {
                         BrowserOpenExternalTool(browserController),
                     )
                 )
+            }
+            if (persistentAgents != null) {
+                baseTools += PersistentAgentTools(persistentAgents, sessionId = "")
             }
             return ToolRegistry(baseTools)
         }
