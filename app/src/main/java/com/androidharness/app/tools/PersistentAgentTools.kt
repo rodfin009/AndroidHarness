@@ -40,18 +40,18 @@ class PersistentAgentTools(
     override val isReadOnly = false
 
     override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
-        val action = args.get("action")?.jsonPrimitive?.contentOrNull
+        val action = args["action"]?.let { it as JsonPrimitive }?.content
             ?: return ToolResult(false, "persistent_agent requires an action: create|update|list|delete|message|status|worklog")
-        val id = args.get("id")?.jsonPrimitive?.contentOrNull
-        val name = args.get("name")?.jsonPrimitive?.contentOrNull
-        val role = args.get("role")?.jsonPrimitive?.contentOrNull
-        val providerId = args.get("providerId")?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() }
-        val model = args.get("model")?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() }
-        val enabled = args.get("enabled")?.jsonPrimitive?.booleanOrNull
-        val allowSubagents = args.get("allowSubagents")?.jsonPrimitive?.booleanOrNull
-        val maxChildren = args.get("maxChildren")?.jsonPrimitive?.contentOrNull?.toIntOrNull()
-        val memoryTopic = args.get("memoryTopic")?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() }
-        val prompt = args.get("prompt")?.jsonPrimitive?.contentOrNull
+        val id = args["id"]?.let { it as JsonPrimitive }?.content
+        val name = args["name"]?.let { it as JsonPrimitive }?.content
+        val role = args["role"]?.let { it as JsonPrimitive }?.content
+        val providerId = args["providerId"]?.let { it as JsonPrimitive }?.content?.takeIf { it.isNotBlank() }
+        val model = args["model"]?.let { it as JsonPrimitive }?.content?.takeIf { it.isNotBlank() }
+        val enabled = args["enabled"]?.let { it as JsonPrimitive }?.content?.toBooleanOrNull()
+        val allowSubagents = args["allowSubagents"]?.let { it as JsonPrimitive }?.content?.toBooleanOrNull()
+        val maxChildren = args["maxChildren"]?.let { it as JsonPrimitive }?.content?.toIntOrNull()
+        val memoryTopic = args["memoryTopic"]?.let { it as JsonPrimitive }?.content?.takeIf { it.isNotBlank() }
+        val prompt = args["prompt"]?.let { it as JsonPrimitive }?.content
 
         return when (action) {
             "list" -> {

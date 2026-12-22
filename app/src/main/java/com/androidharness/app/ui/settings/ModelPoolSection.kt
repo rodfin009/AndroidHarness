@@ -6,14 +6,12 @@ import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.remember
-import kotlinx.coroutines.flow.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.androidharness.app.R
 import com.androidharness.app.llm.ModelPool
 import com.androidharness.app.llm.PoolEntry
@@ -25,8 +23,9 @@ internal fun ModelPoolSection(
     onRemove: (String) -> Unit,
     onUpdateLabel: (String, String) -> Unit,
 ) {
-    val entries by derivedStateOf {
-        pool.entries.collectAsState().value.sortedBy { entry ->
+    val entries by pool.entries.collectAsStateWithLifecycle(initialValue = emptyList())
+    val sortedEntries = remember(entries) {
+        entries.sortedBy { entry ->
             entry.label.ifBlank { "${entry.providerId}/${entry.modelId}" }
         }
     }
@@ -48,7 +47,7 @@ internal fun ModelPoolSection(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (entries.isEmpty()) {
+        if (sortedEntries.isEmpty()) {
             Text(
                 stringResource(R.string.settings_model_pool_empty),
                 style = MaterialTheme.typography.bodySmall,
@@ -56,7 +55,7 @@ internal fun ModelPoolSection(
                 modifier = Modifier.padding(16.dp, 8.dp, 16.dp, 16.dp),
             )
         } else {
-            entries.forEach { entry ->
+            sortedEntries.forEach { entry ->
                 Row(
                     Modifier.fillMaxWidth()
                         .padding(vertical = 4.dp),
