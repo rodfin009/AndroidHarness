@@ -1,0 +1,44 @@
+name: Build Debug APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [persistent-agents]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Locate sdkmanager and accept licenses
+        run: |
+          SDKMANAGER=$(find "$ANDROID_HOME" -name sdkmanager -type f 2>/dev/null | head -1)
+          echo "SDKMANAGER=$SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+
+      - name: Install Android SDK components (API 37 + build-tools)
+        run: |
+          SDKMANAGER=$(find "$ANDROID_HOME" -name sdkmanager -type f 2>/dev/null | head -1)
+          echo "--- installing platform-tools, build-tools;36.0.0, platforms;android-37 ---"
+          "$SDKMANAGER" --install "platform-tools" "build-tools;36.0.0" "platforms;android-37" 2>&1 | tail -10 || echo "WARN: one or more packages failed to install (android-37 may be preview); relying on AGP auto-download"
+          echo "--- installed platforms ---"
+          ls "$ANDROID_HOME/platforms" 2>/dev/null || true
+
+      - name: Build debug APK
+        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
