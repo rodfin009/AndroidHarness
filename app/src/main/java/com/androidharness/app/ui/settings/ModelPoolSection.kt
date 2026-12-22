@@ -26,9 +26,9 @@ internal fun ModelPoolSection(
     onRemove: (String) -> Unit,
     onUpdateLabel: (String, String) -> Unit,
 ) {
-    val entries by pool.entries.collectAsStateWithLifecycle(initialValue = emptyList())
+    val entries: List<PoolEntry> by pool.entries.collectAsStateWithLifecycle(initialValue = emptyList())
     val sortedEntries = remember(entries) {
-        entries.sortedBy { entry ->
+        entries.sortedBy { entry: PoolEntry ->
             entry.label.ifBlank { "${entry.providerId}/${entry.modelId}" }
         }
     }

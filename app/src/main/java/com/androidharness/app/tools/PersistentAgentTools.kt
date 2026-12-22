@@ -39,6 +39,8 @@ class PersistentAgentTools(
     )
     override val isReadOnly = false
 
+    private fun String.toBool(): Boolean = lowercase() == "true"
+
     override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
         val action = args["action"]?.let { it as JsonPrimitive }?.content
             ?: return ToolResult(false, "persistent_agent requires an action: create|update|list|delete|message|status|worklog")
@@ -61,7 +63,7 @@ class PersistentAgentTools(
                 }.ifBlank { "No persistent agents yet." })
             }
             "create" -> {
-                if (name.isBlank() || role.isBlank()) return ToolResult(false, "persistent_agent create requires name and role.")
+                if (name.isNullOrBlank() || role.isNullOrBlank()) return ToolResult(false, "persistent_agent create requires name and role.")
                 val agent = PersistentAgent(
                     id = java.util.UUID.randomUUID().toString(),
                     name = name,
@@ -81,7 +83,7 @@ class PersistentAgentTools(
                 ToolResult(true, "Created persistent agent ${agent.name} [${agent.id}].")
             }
             "update" -> {
-                if (id.isBlank()) return ToolResult(false, "persistent_agent update requires id.")
+                if (id.isNullOrBlank()) return ToolResult(false, "persistent_agent update requires id.")
                 val existing = runs.forId(id) ?: return ToolResult(false, "No persistent agent with id $id.")
                 val updated = existing.copy(
                     name = name.takeIf { it.isNotBlank() } ?: existing.name,
@@ -99,14 +101,14 @@ class PersistentAgentTools(
                 ToolResult(true, "Updated persistent agent ${updated.name} [${updated.id}].")
             }
             "delete" -> {
-                if (id.isBlank()) return ToolResult(false, "persistent_agent delete requires id.")
+                if (id.isNullOrBlank()) return ToolResult(false, "persistent_agent delete requires id.")
                 runCatching { runs.remove(id) }.getOrElse { e ->
                     return ToolResult(false, "Failed to delete persistent agent: ${e.message ?: e}")
                 }
                 ToolResult(true, "Deleted persistent agent $id.")
             }
             "status" -> {
-                if (id.isBlank()) return ToolResult(false, "persistent_agent status requires id.")
+                if (id.isNullOrBlank()) return ToolResult(false, "persistent_agent status requires id.")
                 val a = runs.forId(id) ?: return ToolResult(false, "No persistent agent with id $id.")
                 ToolResult(true, buildString {
                     appendLine("${a.name} [${a.id}]")
@@ -119,12 +121,12 @@ class PersistentAgentTools(
                 })
             }
             "worklog" -> {
-                if (id.isBlank()) return ToolResult(false, "persistent_agent worklog requires id.")
+                if (id.isNullOrBlank()) return ToolResult(false, "persistent_agent worklog requires id.")
                 val log = runs.readWorklog(id, limit = 20)
                 ToolResult(true, log.joinToString("\n") { "[$it.ts] ${it.status}: ${it.task.take(100)}" }.ifBlank { "No work log entries." })
             }
             "message" -> {
-                if (id.isBlank() || prompt.isBlank()) return ToolResult(false, "persistent_agent message requires id and prompt.")
+                if (id.isNullOrBlank() || prompt.isNullOrBlank()) return ToolResult(false, "persistent_agent message requires id and prompt.")
                 ToolResult(false, "Persistent agent message dispatch is not yet implemented in this build. Use status/worklog to inspect agents.")
             }
             else -> ToolResult(false, "Unknown persistent_agent action: $action. Use create|update|list|delete|message|status|worklog.")
