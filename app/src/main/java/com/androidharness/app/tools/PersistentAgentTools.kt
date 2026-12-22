@@ -39,7 +39,7 @@ class PersistentAgentTools(
     )
     override val isReadOnly = false
 
-    private fun JsonPrimitive.toBool(): Boolean = content.lowercase() == "true"
+    private fun String.toBool(): Boolean = lowercase() == "true"
 
     override suspend fun execute(args: JsonObject, ctx: ToolContext): ToolResult {
         val action = args["action"]?.let { it as JsonPrimitive }?.content
@@ -49,11 +49,8 @@ class PersistentAgentTools(
         val role = args["role"]?.let { it as JsonPrimitive }?.content
         val providerId = args["providerId"]?.let { it as JsonPrimitive }?.content?.takeIf { it.isNotBlank() }
         val model = args["model"]?.let { it as JsonPrimitive }?.content?.takeIf { it.isNotBlank() }
-        val enabled = args["enabled"]?.let { it as JsonPrimitive }?.content?.let { it.lowercase() == "true" }
-        val allowSubagents = args["allowSubagents"]?.let { it as JsonPrimitive }?.content?.let { it.lowercase() == "true" }
-        val maxChildren = args["maxChildren"]?.let { it as JsonPrimitive }?.content?.toIntOrNull()
-        val memoryTopic = args["memoryTopic"]?.let { it as JsonPrimitive }?.content?.takeIf { it.isNotBlank() }
-        val prompt = args["prompt"]?.let { it as JsonPrimitive }?.content
+        val enabled = args["enabled"]?.let { it as JsonPrimitive }?.content?.let { it.toBool() }
+        val allowSubagents = args["allowSubagents"]?.let { it as JsonPrimitive }?.content?.let { it.toBool() }
 
         return when (action) {
             "list" -> {
